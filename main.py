@@ -166,3 +166,29 @@ def edit_contact():
     # Обрабатываем ошибку, если вместо числа введён текст.
     except ValueError:
         print("Необходимо ввести число.")
+
+# Удаление контакта
+def delete_contact():
+    # Показываем список, чтобы пользователь мог выбрать контакт.
+    show_contacts()
+ 
+    if len(contacts) == 0:
+        return
+ 
+    try:
+        number = int(input("Введите номер контакта для удаления: "))
+ 
+        # Проверяем правильность введённого номера.
+        if number >= 1 and number <= len(contacts):
+            # Удаляем выбранный контакт из списка.
+            contacts.remove(contacts[number - 1])
+ 
+            # Сохраняем список без удалённой записи.
+            save_contacts()
+ 
+            print("Контакт удалён!")
+        else:
+            print("Неверный номер контакта.")
+ 
+    except ValueError:
+        print("Необходимо ввести число.")
