@@ -44,6 +44,7 @@ def input_contact():
             break
  
     return [name, phone]
+
 # Загрузка контактов из файла
 def load_contacts():
     try:
@@ -65,6 +66,7 @@ def load_contacts():
     # Если файла ещё нет, выводим сообщение.
     except FileNotFoundError:
         print("Файл с контактами пока не создан.")
+
 # Сохранение контактов в файл
 def save_contacts():
     # Открываем файл для записи.
@@ -77,3 +79,18 @@ def save_contacts():
         file.write(f"{contact[0]}\t{contact[1]}\n")
  
     file.close()
+
+# Добавление контакта
+def add_contact():
+    print("\n--- Добавление контакта ---")
+ 
+    # Получаем проверенные данные.
+    contact = input_contact()
+ 
+    # Добавляем контакт в общий список.
+    contacts.append(contact)
+ 
+    # Сохраняем обновлённый список в файл.
+    save_contacts()
+ 
+    print("Контакт добавлен!")
