@@ -94,3 +94,16 @@ def add_contact():
     save_contacts()
  
     print("Контакт добавлен!")
+    
+# Показ всех контактов
+def show_contacts():
+    # Проверяем, есть ли контакты в справочнике.
+    if len(contacts) == 0:
+        print("Справочник пуст.")
+    else:
+        print("\n--- Список контактов ---")
+ 
+        # Перебираем список и выводим каждый контакт.
+        for i in range(len(contacts)):
+            print(f"{i + 1}. Имя: {contacts[i][0]}, "
+                  f"Телефон: {contacts[i][1]}")
