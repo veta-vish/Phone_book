@@ -44,3 +44,24 @@ def input_contact():
             break
  
     return [name, phone]
+# Загрузка контактов из файла
+def load_contacts():
+    try:
+        # Открываем файл для чтения.
+        file = open(file_path, "r", encoding="utf-8")
+ 
+        # Читаем файл построчно и добавляем контакты в список.
+        for line in file.readlines():
+            # Убираем перенос строки и разделяем данные по табуляции.
+            contact = line.rstrip("\n").split("\t")
+ 
+            # Проверяем, что в записи есть имя и телефон.
+            if len(contact) == 2:
+                if contact[0].strip() != "" and contact[1].strip() != "":
+                    contacts.append(contact)
+ 
+        file.close()
+ 
+    # Если файла ещё нет, выводим сообщение.
+    except FileNotFoundError:
+        print("Файл с контактами пока не создан.")
