@@ -43,7 +43,7 @@
 ## Структура проекта
 
 ```text
-PhoneBook/
+Phone_book/
 ├── main.py       # основной файл программы
 ├── contacts.txt  # файл с сохранёнными контактами
 └── README.md     # описание проекта
@@ -84,7 +84,7 @@ git clone https://github.com/veta-vish/Phone_book.git
 Перейдите в папку проекта:
 
 ```bash
-cd PhoneBook
+cd Phone_book
 ```
 
 ### 2. Запуск
