@@ -107,3 +107,27 @@ def show_contacts():
         for i in range(len(contacts)):
             print(f"{i + 1}. Имя: {contacts[i][0]}, "
                   f"Телефон: {contacts[i][1]}")
+
+# Поиск контакта
+def search_contact():
+    # Получаем имя, которое нужно найти.
+    search_name = input("Введите имя для поиска: ").strip()
+ 
+    # Проверяем, чтобы запрос не был пустым.
+    if search_name == "":
+        print("Имя для поиска не может быть пустым!")
+        return
+ 
+    # Переменная показывает, удалось ли найти контакт.
+    found = False
+ 
+    # Проверяем каждый контакт из списка.
+    for contact in contacts:
+        # Сравниваем имена без учёта регистра букв.
+        if search_name.lower() in contact[0].lower():
+            print(f"Имя: {contact[0]}, Телефон: {contact[1]}")
+            found = True
+ 
+    # Если совпадений нет, сообщаем об этом пользователю.
+    if not found:
+        print("Контакт не найден.")
