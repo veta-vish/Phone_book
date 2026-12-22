@@ -86,6 +86,19 @@ def add_contact():
  
     # Получаем проверенные данные.
     contact = input_contact()
+
+     # Проверяем, существует ли такой контакт.
+    for existing_contact in contacts:
+ 
+        # Проверяем совпадение имени.
+        if existing_contact[0].lower() == contact[0].lower():
+            print("Контакт с таким именем уже существует!")
+            return
+ 
+        # Проверяем совпадение номера телефона.
+        if existing_contact[1] == contact[1]:
+            print("Контакт с таким номером телефона уже существует!")
+            return
  
     # Добавляем контакт в общий список.
     contacts.append(contact)
