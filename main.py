@@ -123,12 +123,12 @@ def show_contacts():
 
 # Поиск контакта
 def search_contact():
-    # Получаем имя, которое нужно найти.
-    search_name = input("Введите имя для поиска: ").strip()
+    # Получаем запрос для поиска.
+    search_text = input("Введите имя или номер телефона: ").strip()
  
     # Проверяем, чтобы запрос не был пустым.
-    if search_name == "":
-        print("Имя для поиска не может быть пустым!")
+    if search_text == "":
+        print("Запрос для поиска не может быть пустым!")
         return
  
     # Переменная показывает, удалось ли найти контакт.
@@ -136,8 +136,11 @@ def search_contact():
  
     # Проверяем каждый контакт из списка.
     for contact in contacts:
-        # Сравниваем имена без учёта регистра букв.
-        if search_name.lower() in contact[0].lower():
+ 
+        # Ищем совпадение по имени или номеру телефона.
+        if (search_text.lower() in contact[0].lower()
+                or search_text in contact[1]):
+ 
             print(f"Имя: {contact[0]}, Телефон: {contact[1]}")
             found = True
  
