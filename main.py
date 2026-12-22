@@ -65,3 +65,15 @@ def load_contacts():
     # Если файла ещё нет, выводим сообщение.
     except FileNotFoundError:
         print("Файл с контактами пока не создан.")
+# Сохранение контактов в файл
+def save_contacts():
+    # Открываем файл для записи.
+    # Если файла нет, он будет создан автоматически.
+    file = open(file_path, "w", encoding="utf-8")
+ 
+    # Записываем каждый контакт в отдельную строку.
+    for contact in contacts:
+        # Имя и телефон разделяются символом табуляции.
+        file.write(f"{contact[0]}\t{contact[1]}\n")
+ 
+    file.close()
