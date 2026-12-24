@@ -15,31 +15,49 @@ file_path = os.path.join(
 
 # Ввод данных
 def input_contact():
-    # Проверяем, чтобы имя не было пустым.
+    # Проверяем, чтобы имя не повторялось.
     while True:
         name = input("Введите имя: ").strip()
  
-        if name != "":
-            break
-        else:
+        if name == "":
             print("Имя не может быть пустым!")
+            continue
+ 
+        name_exists = False
+ 
+        for contact in contacts:
+            if contact[0].lower() == name.lower():
+                name_exists = True
+                break
+ 
+        if name_exists:
+            print("Такое имя уже есть в справочнике! Введите другое.")
+        else:
+            break
  
     # Проверяем номер телефона.
     while True:
         phone = input("Введите номер телефона: ").strip()
  
-        # Считаем количество цифр в номере.
         digits = ""
  
         for symbol in phone:
             if symbol.isdigit():
                 digits += symbol
  
-        # Проверяем длину номера.
-        if phone == "":
-            print("Номер телефона не может быть пустым!")
-        elif len(digits) < 10 or len(digits) > 15:
+        if len(digits) < 10 or len(digits) > 15:
             print("Номер должен содержать от 10 до 15 цифр!")
+            continue
+ 
+        phone_exists = False
+ 
+        for contact in contacts:
+            if contact[1] == phone:
+                phone_exists = True
+                break
+ 
+        if phone_exists:
+            print("Такой номер уже есть в справочнике! Введите другой.")
         else:
             break
  
